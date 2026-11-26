@@ -1,6 +1,7 @@
 package de.bartkmq;
 
 import java.math.BigDecimal;
+import java.util.Arrays;
 import java.util.Scanner;
 import java.util.Set;
 
@@ -67,6 +68,11 @@ public class Main {
         // Typinterferenz für lokale Variablen
         var test = 5;
 
+        basics();
+        arrayBasics();
+    }
+
+    private static void basics() {
         Scanner scanner = new Scanner(System.in);
 //        IO.print("Enter username: ");
 //        String username = scanner.nextLine();
@@ -176,7 +182,7 @@ public class Main {
         double ab = Math.random();
         double bb = Math.random();
         double cb = Math.random();
-        if ((ab > bb && b <= cb) || cb < 0) {
+        if ((ab > bb && bb <= cb) || cb < 0) {
             IO.println("Kombinierter Vergleich ist wahr.");
         } else {
             IO.println("Kombinierter Vergleich ist falsch.");
@@ -248,6 +254,7 @@ public class Main {
 
         // wenn nicht void:
         // jeder Ausführungspfad muss mit einem return enden
+
     }
 
     private static int addNumbers(int a, int b) {
@@ -270,5 +277,83 @@ public class Main {
             throw new ArithmeticException("Teilen durch Null!");
         }
         return a / b;
+    }
+
+    private static void arrayBasics() {
+        // Arrays in Java
+        // static size
+        int[] zahlen;
+        zahlen = new int[5]; // Länge: 5; default value 0
+        int[] zahlen2 = {0, 1, 2, 3, 4};
+
+        // standard values for primitives in arrays
+        // Ganzzahlen: 0
+        // Fließkommazahlen: 0.0
+        // boolean: false
+        // char: '\u0000' (null)
+        // Referenztypen (String, etc.): null
+
+        // for loops
+        // for (<Initialisierung>; <Bedingung>; <Aktualisierung>) {}
+
+        for (int i = 0; i < zahlen.length; i++) {
+            IO.print(zahlen[i] + " ");
+        }
+        IO.println("");
+
+        // for-each loop
+        // for (<Datentyp> element: arrayOrCollection) {}
+        // kein Zugriff auf Index
+        // kein Anpassen der Schrittweite
+        // Elemente überspringen nur mit continue
+        for (int e : zahlen2) {
+            IO.print(e + " ");
+        }
+        IO.println("");
+        IO.println("");
+
+        IO.println("Quadratzahlen: ");
+        for (int i = 0; i < 10; i++) {
+            IO.print(i * i + " ");
+        }
+        IO.println("");
+        IO.println("");
+
+        // min-max Elemente finden
+        Integer min = null;
+        Integer max = null;
+
+        // array mit zufälliger länge und zufälligen Integern erzeugen und ausgeben
+        Integer[] zahlen3 = new Integer[(int) (Math.random() * 10) + 1];
+        IO.println("Zufallszahlen: ");
+        for (int i = 0; i < zahlen3.length; i++) {
+            zahlen3[i] = (int) (Math.random() * 101);
+            IO.print(zahlen3[i] + " ");
+        }
+        IO.println("");
+
+        // min/max element mit foreach schleife finden
+        for (Integer d : zahlen3) {
+            if (min == null || d < min) {
+                min = d;
+            }
+            if (max == null || d > max) {
+                max = d;
+            }
+        }
+        if (min != null) {
+            IO.print("Min: " + min);
+        }
+        IO.println();
+        if (max != null) {
+            IO.print("Max: " + max);
+        }
+        IO.println("");
+
+        IO.print("Array sortiert: ");
+        Arrays.sort(zahlen3);
+        for (Integer i : zahlen3) {
+            IO.print(i + " ");
+        }
     }
 }
