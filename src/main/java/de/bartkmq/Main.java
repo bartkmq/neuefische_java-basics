@@ -4,11 +4,15 @@ import java.math.BigDecimal;
 import java.util.Arrays;
 import java.util.Scanner;
 import java.util.Set;
+import java.util.stream.IntStream;
+import java.util.stream.Stream;
 
 public class Main {
     static Scanner scanner;
     static String name;
     static int age;
+
+    static Set<Character> VOKALS = Set.of('a', 'e', 'i', 'o', 'u');
 
     static void main() {
         //IO.println("Hello and welcome!");
@@ -127,8 +131,7 @@ public class Main {
                 " als 10");
         IO.println();
 
-        Set<Character> vokals = Set.of('a', 'e', 'i', 'o', 'u');
-        boolean isVokal = vokals.contains(favoriteletter);
+        boolean isVokal = VOKALS.contains(favoriteletter);
         IO.println("Dein Lieblingsbuchstabe ist " +
                 ((isVokal) ? "ein" : "kein") +
                 " Vokal!"
@@ -381,5 +384,59 @@ public class Main {
         } else {
             return null;
         }
+    }
+
+    protected static int sum(int a, int b) {
+        return a + b;
+    }
+
+    protected static boolean isEven(int i) {
+        return i % 2 == 0;
+    }
+
+    protected static String reverseString(String s) {
+        return new StringBuilder(s).reverse().toString();
+    }
+
+    protected static boolean isPalindrome(String s) {
+        if (s.length() == 1) return false;
+
+        String firstHalf = s.substring(0, Math.ceilDivExact(s.length(), 2));
+        String lastHalf = s.substring(s.length() / 2);
+        String lastHalfReversed = reverseString(lastHalf);
+        return firstHalf.equalsIgnoreCase(lastHalfReversed);
+    }
+
+    protected static long countVowels(String s) {
+        return s.chars()
+                .filter(i -> VOKALS.contains((char) i))
+                .count();
+    }
+
+    protected static long factorial(int n) {
+        long acc = 1;
+        for (int i = n; i > 0; i--) {
+            acc *= i;
+        }
+        return acc;
+    }
+
+    protected static long fibonacci(int n) {
+        if (n < 0)
+            throw new IllegalArgumentException("n must be >= 0");
+        long a = 0, b = 1;
+        for (int i = 0; i < n; i++) {
+            long next = a + b;
+            a = b;
+            b = next;
+        }
+        return a;
+    }
+
+    protected static int[] mergeArrays(int[] a, int[] b) {
+        return IntStream.concat(
+                        Arrays.stream(a),
+                        Arrays.stream(b))
+                .toArray();
     }
 }
