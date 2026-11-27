@@ -322,7 +322,7 @@ public class Main {
         IO.println("");
 
         // array mit zufälliger länge und zufälligen Integern erzeugen und ausgeben
-        Integer[] zahlen3 = new Integer[(int) (Math.random() * 10) + 1];
+        int[] zahlen3 = new int[(int) (Math.random() * 10) + 1];
         IO.print("Zufallszahlen: ");
         for (int i = 0; i < zahlen3.length; i++) {
             zahlen3[i] = (int) (Math.random() * 101);
@@ -335,7 +335,7 @@ public class Main {
         Integer max = null;
 
         // min/max element mit foreach schleife finden
-        for (Integer d : zahlen3) {
+        for (int d : zahlen3) {
             if (min == null || d < min) {
                 min = d;
             }
@@ -351,6 +351,22 @@ public class Main {
             IO.print("Max: " + max);
         }
         IO.println("");
+
+        // min-max Elemente finden im Java-Style
+        int min2 = zahlen3[0];
+        int max2 = min;
+        if (zahlen3.length > 0) {
+            for (int zahl : zahlen3) {
+                if (zahl < min) min = zahl;
+                if (zahl > max) max = zahl;
+            }
+        }
+
+        // mit Streams
+        if (zahlen3.length > 0) {
+            int min3 = Arrays.stream(zahlen3).min().orElseThrow();
+            int max3 = Arrays.stream(zahlen3).max().orElseThrow();
+        }
 
         IO.print("Array sortiert: ");
         Arrays.sort(zahlen3);
