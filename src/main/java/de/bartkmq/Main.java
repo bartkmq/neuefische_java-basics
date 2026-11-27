@@ -6,6 +6,10 @@ import java.util.Scanner;
 import java.util.Set;
 
 public class Main {
+    static Scanner scanner;
+    static String name;
+    static int age;
+
     static void main() {
         //IO.println("Hello and welcome!");
         //IO.println(1000 * 60);
@@ -68,40 +72,39 @@ public class Main {
         // Typinterferenz für lokale Variablen
         var test = 5;
 
-        basics();
-        arrayBasics();
-    }
-
-    private static void basics() {
-        Scanner scanner = new Scanner(System.in);
-//        IO.print("Enter username: ");
-//        String username = scanner.nextLine();
-//
-//        IO.println("Willkommen " + username + " (:");
-//        IO.println();
-//
-//        int sizeRow = username.length() + 1;
-//        String placeholderRow = " ".repeat(sizeRow <= 4 ? 1 : sizeRow - 4);
-//        String placeholderName = " ".repeat(username.length() < 4 ? 5 - username.length() : 1);
-//
-//        IO.println("Name" + placeholderRow + "| Alter");
-//        IO.println(username + placeholderName + "| " + 30);
-//        IO.println();
-//
-//        IO.println("Live, Laugh, Love");
-//        IO.println("Einfach Rechnung: 5 * 25 = " + 5 * 25);
-
-        String name;
-        int userAge;
-        char favoriteletter;
-
-        IO.println("Bitte gebe deine Daten ein.");
+        scanner = new Scanner(System.in);
 
         IO.print("Name: ");
         name = scanner.nextLine();
 
         IO.print("Alter: ");
-        userAge = scanner.nextInt();
+        age = scanner.nextInt();
+
+        scannerTable();
+        basics();
+        arrayBasics();
+    }
+
+    private static void scannerTable() {
+        IO.println("Willkommen " + name + " (:");
+        IO.println();
+
+        int sizeRow = name.length() + 1;
+        String placeholderRow = " ".repeat(sizeRow <= 4 ? 1 : sizeRow - 4);
+        String placeholderName = " ".repeat(name.length() < 4 ? 5 - name.length() : 1);
+
+        IO.println("Name" + placeholderRow + "| Alter");
+        IO.println(name + placeholderName + "| " + 30);
+        IO.println();
+
+        IO.println("Live, Laugh, Love");
+        IO.println("Einfach Rechnung: 5 * 25 = " + 5 * 25);
+    }
+
+    private static void basics() {
+        char favoriteletter;
+
+        IO.println("Bitte gebe deine Daten ein.");
 
         IO.print("Lieblingsbuchstabe: ");
         favoriteletter = scanner.next().charAt(0);
@@ -110,7 +113,7 @@ public class Main {
             IO.println(
                     "Hallo " + name + ", " +
                             "dein Lieblingsbuchstabe ist " + favoriteletter +
-                            " und du bist " + userAge + " Jahre alt."
+                            " und du bist " + age + " Jahre alt."
             );
         } else {
             IO.println("Ungültiger Name");
@@ -171,10 +174,8 @@ public class Main {
         // 2. &&
         // 3. ||
 
-        IO.print("Bitte geben Sie eine Zahl ein: ");
-        var zahl = scanner.nextDouble();
-        boolean inRange = zahl > 10 && zahl < 20;
-        IO.println("Die Zahl ist " +
+        boolean inRange = i1 > 10 && i1 < 20;
+        IO.println("Die Zahl " + i1 + " ist " +
                 (inRange ? "" : "nicht ") +
                 "im Bereich ]10, 20[.");
         IO.println();
@@ -191,7 +192,7 @@ public class Main {
 
         IO.print("Bist du Mitglied im Verein?: ");
         var isMember = scanner.nextBoolean();
-        var allowEntry = isMember && userAge >= 18;
+        var allowEntry = isMember && age >= 18;
         IO.println(allowEntry ? "Eintritt erlaubt." : "Eintritt verboten!");
         IO.println();
 
@@ -214,6 +215,7 @@ public class Main {
         double eps = 1e-9;
         if (Math.abs(gx - 0.3) < eps) {
             IO.println("Nahe genug.");
+            IO.println();
         }
 
         // Guard clauses (early return)
@@ -272,7 +274,7 @@ public class Main {
         }
     }
 
-    private static double divide(double a, double b) {
+    protected static double divide(double a, double b) {
         if (a == 0 || b == 0) {
             throw new ArithmeticException("Teilen durch Null!");
         }
@@ -295,7 +297,7 @@ public class Main {
 
         // for loops
         // for (<Initialisierung>; <Bedingung>; <Aktualisierung>) {}
-
+        IO.println("for loop tests:");
         for (int i = 0; i < zahlen.length; i++) {
             IO.print(zahlen[i] + " ");
         }
@@ -312,7 +314,7 @@ public class Main {
         IO.println("");
         IO.println("");
 
-        IO.println("Quadratzahlen: ");
+        IO.print("Quadratzahlen: ");
         for (int i = 0; i < 10; i++) {
             IO.print(i * i + " ");
         }
@@ -325,7 +327,7 @@ public class Main {
 
         // array mit zufälliger länge und zufälligen Integern erzeugen und ausgeben
         Integer[] zahlen3 = new Integer[(int) (Math.random() * 10) + 1];
-        IO.println("Zufallszahlen: ");
+        IO.print("Zufallszahlen: ");
         for (int i = 0; i < zahlen3.length; i++) {
             zahlen3[i] = (int) (Math.random() * 101);
             IO.print(zahlen3[i] + " ");
