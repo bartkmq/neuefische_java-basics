@@ -321,10 +321,6 @@ public class Main {
         IO.println("");
         IO.println("");
 
-        // min-max Elemente finden
-        Integer min = null;
-        Integer max = null;
-
         // array mit zufälliger länge und zufälligen Integern erzeugen und ausgeben
         Integer[] zahlen3 = new Integer[(int) (Math.random() * 10) + 1];
         IO.print("Zufallszahlen: ");
@@ -333,6 +329,10 @@ public class Main {
             IO.print(zahlen3[i] + " ");
         }
         IO.println("");
+
+        // min-max Elemente finden
+        Integer min = null;
+        Integer max = null;
 
         // min/max element mit foreach schleife finden
         for (Integer d : zahlen3) {
@@ -356,6 +356,14 @@ public class Main {
         Arrays.sort(zahlen3);
         for (Integer i : zahlen3) {
             IO.print(i + " ");
+        }
+    }
+
+    protected static Character getFirstLetter(String text) {
+        if (text != null) {
+            return text.charAt(0);
+        } else {
+            return null;
         }
     }
 }
