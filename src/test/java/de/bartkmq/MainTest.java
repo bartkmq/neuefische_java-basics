@@ -1,6 +1,8 @@
 package de.bartkmq;
 
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -126,6 +128,16 @@ class MainTest {
         assertEquals(0, Main.fibonacci(0));
         assertEquals(1, Main.fibonacci(1));
         assertEquals(8, Main.fibonacci(6));
+    }
+
+    @ParameterizedTest(name = "fibonacci({0}) = {1}")
+    @CsvSource({
+            "0, 0",
+            "1, 1",
+            "6, 8"
+    })
+    void fibonacci_returnsCorrectFibonacciParam(int param, int expected) {
+        assertEquals(expected, Main.fibonacci(param));
     }
 
     @Test
