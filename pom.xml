@@ -6,7 +6,15 @@
 
     <groupId>de.bartkmq</groupId>
     <artifactId>neuefische_java-basics</artifactId>
-    <version>1.0-SNAPSHOT</version>
+    <version>1.0</version>
+    <packaging>jar</packaging>
+
+    <name>Neue Fische Java Basics</name>
+    <description>Ein Projekt um die Grundlagen von Java kennenzulernen.</description>
+    <scm>
+        <connection>scm:git:git@github.com:bartkmq/neuefische_java-basics.git</connection>
+        <url>https://github.com/bartkmq/neuefische_java-basics</url>
+    </scm>
 
     <properties>
         <maven.compiler.source>27</maven.compiler.source>
