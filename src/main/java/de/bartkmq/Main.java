@@ -401,7 +401,7 @@ public class Main {
     protected static boolean isPalindrome(String s) {
         if (s.length() == 1) return false;
 
-        String firstHalf = s.substring(0, Math.ceilDivExact(s.length(), 2));
+        String firstHalf = s.substring(0, Math.ceilDiv(s.length(), 2));
         String lastHalf = s.substring(s.length() / 2);
         String lastHalfReversed = reverseString(lastHalf);
         return firstHalf.equalsIgnoreCase(lastHalfReversed);
